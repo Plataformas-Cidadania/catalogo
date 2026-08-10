@@ -86,34 +86,6 @@
                 @endif
             </div>
             @endforeach
-
-            {{--<div class="col-md-4">
-                <a href="areas-tematicas">
-                    <div class="box bg-pri">
-                        <i class="far fa-gem fa-4x m-5"></i>
-                        <h2>Áreas temáticas</h2>
-                        <p>Apesar de constituírem um elemento básico de organização da atuação governamental, de perpassarem cotidianamente o debate público</p>
-                    </div>
-                </a>
-            </div>
-            <div class="col-md-4">
-                <a href="timeline">
-                    <div class="box bg-sec">
-                        <i class="far fa-gem fa-4x m-5"></i>
-                        <h2>Linhas do tempo</h2>
-                        <p>Apesar de constituírem um elemento básico de organização da atuação governamental, de perpassarem cotidianamente o debate público</p>
-                    </div>
-                </a>
-            </div>
-            <div class="col-md-4">
-                <a href="consulta">
-                    <div class="box bg-ter">
-                        <i class="far fa-gem fa-4x m-5"></i>
-                        <h2>Consulta</h2>
-                        <p>Apesar de constituírem um elemento básico de organização da atuação governamental, de perpassarem cotidianamente o debate público</p>
-                    </div>
-                </a>
-            </div>--}}
         </div>
     </div>
 
@@ -143,11 +115,9 @@
                     <a href="area-tematica/{{$area->id}}/{{clean($area->nome)}}" >
                         <div class="item    box-list-icon">
                             <div class="box-list-icon-i">
-                                {{--<i class="far fa-gem fa-3x"></i>--}}
                                 <img src="/uploads/{{$area->icone}}" alt="" width="100%">
                             </div>
                             <h2>{{$area->nome}}</h2>
-                            {{--<p>Apesar de constituírem um elemento básico de organização da atuação governamental</p>--}}
                             <h3>Acessar</h3>
                         </div>
                         <br>
@@ -155,15 +125,6 @@
                 @endforeach
             </div>
 
-            {{--<div class="col-md-3">
-                <div class="box-list-icon">
-                    <div class="box-list-icon-i"><i class="far fa-gem fa-3x"></i></div>
-                    <h2><strong>Infraestrutura</strong></h2>
-                    <p>Apesar de constituírem um elemento básico de organização da atuação governamental</p>
-                    <h3>Acessar</h3>
-                </div>
-                <br>
-            </div>--}}
 
 
 
