@@ -6,15 +6,13 @@
 @section('content')
 
     <?php $midia = DB::table('cms.midias')->where('id', $midia_id)->first();?>
-    <?php $text = DB::table('cms.texts')->where('slug', 'biblioteca')->first();?>
-
     <div class=" bg-lgt">
         <div class="bg-img-l">
             <div class="bg-img-r">
                 <div class="container pt-5 pb-5 bg-lgt">
                     <div class=" ps-2 pe-2">
                         <h1>{{$midia->titulo}}</h1>
-                        <p>{!! $text->descricao !!}</p>
+                        <p>{!! $midia->descricao !!}</p>
                     </div>
                 </div>
             </div>

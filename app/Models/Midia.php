@@ -9,6 +9,6 @@ class Midia extends Model
     protected $table = 'cms.midias';
 
     protected $fillable = [
-        'imagem', 'titulo', 'arquivo', 'tipo', 'cmsuser_id',
+        'imagem', 'titulo', 'descricao', 'arquivo', 'tipo', 'cmsuser_id',
     ];
 }

@@ -20,7 +20,7 @@ class MidiaController extends Controller
     {
         $this->midia = new \App\Models\Midia;
         $this->campos = [
-            'imagem', 'titulo', 'arquivo', 'cmsuser_id',
+            'imagem', 'titulo', 'descricao', 'arquivo', 'cmsuser_id',
         ];
         $this->pathImagem = public_path().'/imagens/midias';
         $this->sizesImagem = [

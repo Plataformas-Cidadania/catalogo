@@ -61,12 +61,6 @@
         }
     </style>
 
-    <script>
-        document.addEventListener('DOMContentLoaded', function () {
-            console.log('[home.destaques.render]', @json($destaquesDebug));
-        });
-    </script>
-
 
     <div class="container">
         <div class="row">
@@ -107,8 +101,6 @@
     </div>
 
     <div id="home">&nbsp;</div>
-
-
 
 
 

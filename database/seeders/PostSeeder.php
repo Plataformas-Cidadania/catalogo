@@ -18,6 +18,7 @@ class PostSeeder extends Seeder
             'imagem' => '',
             'arquivo' => '',
             'titulo' => 'Publicações',
+            'descricao' => '',
             'status' => 1,
             'cmsuser_id' => 1,
         ]);
