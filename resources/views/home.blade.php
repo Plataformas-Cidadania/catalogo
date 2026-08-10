@@ -5,6 +5,17 @@
 
     <?php
         $colors = ['bg-pri', 'bg-sec', 'bg-qui', 'bg-ter'];
+        $destaquesDebug = $destaques->map(function ($destaque) {
+            return [
+                'id' => $destaque->id,
+                'titulo' => $destaque->titulo,
+                'ativo' => $destaque->ativo,
+                'status' => $destaque->status,
+                'tipo_id' => $destaque->tipo_id,
+                'slug' => $destaque->slug,
+                'url' => $destaque->url,
+            ];
+        })->values()->all();
     ?>
 
     <style>
@@ -49,6 +60,12 @@
             box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
         }
     </style>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            console.log('[home.destaques.render]', @json($destaquesDebug));
+        });
+    </script>
 
 
     <div class="container">

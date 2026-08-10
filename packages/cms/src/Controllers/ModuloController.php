@@ -70,6 +70,12 @@ class ModuloController extends Controller
 
         $data = $request->all();
 
+        Log::info('cms.modulo.inserir.request', [
+            'payload_modulo' => $request->input('modulo', []),
+            'has_file' => $request->hasFile('file'),
+            'has_arquivo' => $request->hasFile('arquivo'),
+        ]);
+
         $data['modulo'] += ['cmsuser_id' => auth()->guard('cms')->user()->id];//adiciona id do usuario
 
 
@@ -87,6 +93,10 @@ class ModuloController extends Controller
         if(!isset($data['modulo']['ativo']) || $data['modulo']['ativo'] === ''){
             $data['modulo']['ativo'] = 1;
         }
+
+        Log::info('cms.modulo.inserir.normalized', [
+            'modulo' => $data['modulo'],
+        ]);
 
         $file = $request->file('file');
         $arquivo = $request->file('arquivo');
@@ -113,8 +123,19 @@ class ModuloController extends Controller
 
 
         if($successFile && $successArquivo){
-            return $this->modulo->create($data['modulo']);
+            $modulo = $this->modulo->create($data['modulo']);
+            Log::info('cms.modulo.inserir.saved', [
+                'id' => $modulo->id,
+                'ativo' => $modulo->ativo,
+                'titulo' => $modulo->titulo,
+            ]);
+            return $modulo;
         }else{
+            Log::warning('cms.modulo.inserir.error', [
+                'success_file' => $successFile,
+                'success_arquivo' => $successArquivo,
+                'modulo' => $data['modulo'],
+            ]);
             return "erro";
         }
 
@@ -182,6 +203,15 @@ class ModuloController extends Controller
     {
         $data = $request->all();
 
+        Log::info('cms.modulo.alterar.request', [
+            'id' => $id,
+            'payload_modulo' => $request->input('modulo', []),
+            'remover_imagem' => $request->input('removerImagem'),
+            'remover_arquivo' => $request->input('removerArquivo'),
+            'has_file' => $request->hasFile('file'),
+            'has_arquivo' => $request->hasFile('arquivo'),
+        ]);
+
         //return $data;
 
         $data['modulo'] += ['cmsuser_id' => auth()->guard('cms')->user()->id];//adiciona id do usuario
@@ -205,6 +235,11 @@ class ModuloController extends Controller
         if(!isset($data['modulo']['ativo']) || $data['modulo']['ativo'] === ''){
             $data['modulo']['ativo'] = 1;
         }
+
+        Log::info('cms.modulo.alterar.normalized', [
+            'id' => $id,
+            'modulo' => $data['modulo'],
+        ]);
 
         $file = $request->file('file');
         $arquivo = $request->file('arquivo');
@@ -247,8 +282,22 @@ class ModuloController extends Controller
         if($successFile && $successArquivo){
 
             $modulo->update($data['modulo']);
+            $modulo->refresh();
+            Log::info('cms.modulo.alterar.saved', [
+                'id' => $modulo->id,
+                'ativo' => $modulo->ativo,
+                'titulo' => $modulo->titulo,
+                'status' => $modulo->status,
+                'tipo_id' => $modulo->tipo_id,
+            ]);
             return $modulo->imagem;
         }else{
+            Log::warning('cms.modulo.alterar.error', [
+                'id' => $id,
+                'success_file' => $successFile,
+                'success_arquivo' => $successArquivo,
+                'modulo' => $data['modulo'],
+            ]);
             return "erro";
         }
 

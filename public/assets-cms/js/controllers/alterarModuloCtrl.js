@@ -15,6 +15,15 @@ cmsApp.controller('alterarModuloCtrl', ['$scope', '$http', 'Upload', '$timeout',
         $scope.processandoSalvar = true;
         $scope.mensagemSalvar = "";
 
+        console.log('[cms.modulo.alterar.submit]', {
+            id: $scope.id,
+            modulo: $scope.modulo,
+            removerImagem: $scope.removerImagem,
+            removerArquivo: $scope.removerArquivo,
+            hasFile: file != null,
+            hasArquivo: arquivo != null
+        });
+
         if(file==null && arquivo==null){
 
             //console.log($scope.modulo);
@@ -23,12 +32,20 @@ cmsApp.controller('alterarModuloCtrl', ['$scope', '$http', 'Upload', '$timeout',
                 'removerImagem': $scope.removerImagem,
                 'removerArquivo': $scope.removerArquivo
             }).success(function (data){
-                //console.log(data);
+                console.log('[cms.modulo.alterar.success]', {
+                    id: $scope.id,
+                    response: data,
+                    modulo: $scope.modulo
+                });
                 $scope.processandoSalvar = false;
                 $scope.mensagemSalvar = "Gravado com Sucesso";
                 $scope.removerImagem = false;
             }).error(function(data){
-                //console.log(data);
+                console.log('[cms.modulo.alterar.error]', {
+                    id: $scope.id,
+                    response: data,
+                    modulo: $scope.modulo
+                });
                 $scope.mensagemSalvar = "Ocorreu um erro: "+data;
                 $scope.processandoSalvar = false;
             });
@@ -55,6 +72,11 @@ cmsApp.controller('alterarModuloCtrl', ['$scope', '$http', 'Upload', '$timeout',
                 $timeout(function () {
                     $scope.result = response.data;
                 });
+                console.log('[cms.modulo.alterar.upload.success]', {
+                    id: $scope.id,
+                    response: response.data,
+                    modulo: $scope.modulo
+                });
                 $scope.picFile = null;//limpa o file
                 //$scope.fileArquivo = null;//limpa o file
                 $scope.mensagemSalvar =  "Gravado com sucesso!";
@@ -64,6 +86,12 @@ cmsApp.controller('alterarModuloCtrl', ['$scope', '$http', 'Upload', '$timeout',
 
             }, function (response) {
                 if (response.status > 0){
+                    console.log('[cms.modulo.alterar.upload.error]', {
+                        id: $scope.id,
+                        status: response.status,
+                        response: response.data,
+                        modulo: $scope.modulo
+                    });
                     $scope.errorMsg = response.status + ': ' + response.data;
                     $scope.processandoSalvar = false;
                 }
