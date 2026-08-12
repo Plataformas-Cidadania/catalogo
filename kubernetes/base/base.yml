@@ -27,6 +27,13 @@ spec:
             - containerPort: 80
               name: 80tcp
               protocol: TCP
+          resources:
+            limits:
+              cpu: 500m
+              memory: 512Mi
+            requests:
+              cpu: 100m
+              memory: 256Mi
           volumeMounts:
             - mountPath: /var/www/html/storage
               name: catalogo-data
