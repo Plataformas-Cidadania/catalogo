@@ -7,15 +7,14 @@ const Publico = (props) => {
 
 
     useEffect(() => {
-        listItems().then(() => {
-            console.log('ok');
-        });
+        listItems();
     }, []);
 
-    const listItems = async () => {
-        const result = await axios.get('api/publico_alvo/');
-        const newItems = result.data.sort((a, b) => (a.nome > b.nome) ? 1 : -1);
-        setItems(newItems);
+    const listItems = () => {
+        return axios.get('api/publico_alvo/').then((result) => {
+            const newItems = result.data.sort((a, b) => (a.nome > b.nome) ? 1 : -1);
+            setItems(newItems);
+        });
     }
 
     useEffect(() => {

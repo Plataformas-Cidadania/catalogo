@@ -6,15 +6,14 @@ const GrandeArea = (props) => {
     const [items, setItems] = useState([]);
 
     useEffect(() => {
-        listItems().then(() => {
-            console.log('ok');
-        });
+        listItems();
     }, []);
 
-    const listItems = async () => {
-        const result = await axios.get('api/grande_area/');
-        const newItems = result.data.sort((a, b) => (a.nome > b.nome) ? 1 : -1);
-        setItems(newItems);
+    const listItems = () => {
+        return axios.get('api/grande_area/').then((result) => {
+            const newItems = result.data.sort((a, b) => (a.nome > b.nome) ? 1 : -1);
+            setItems(newItems);
+        });
     }
 
     useEffect(() => {

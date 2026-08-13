@@ -263,41 +263,30 @@ var Consulta = function Consulta() {
     };
 
     var list = function list() {
-        var filtros, result, newPoliticas;
-        return regeneratorRuntime.async(function list$(context$2$0) {
-            while (1) switch (context$2$0.prev = context$2$0.next) {
-                case 0:
-                    setLoading(true);
-                    setShowMessageFiltroPolitica(false);
-                    setDisabledAplicarFiltros(true);
+        setLoading(true);
+        setShowMessageFiltroPolitica(false);
+        setDisabledAplicarFiltros(true);
 
-                    //console.log(appliedFilters);
+        var filtros = prepareFilters();
 
-                    filtros = prepareFilters();
-                    context$2$0.next = 6;
-                    return regeneratorRuntime.awrap(axios.post('api/politica/buscaAvancada', filtros));
+        return axios.post('api/politica/buscaAvancada', filtros).then(function (result) {
+            var newPoliticas = result.data.data;
 
-                case 6:
-                    result = context$2$0.sent;
-                    newPoliticas = result.data.data;
+            newPoliticas = newPoliticas.splice(0, 30);
+            setPoliticas(newPoliticas);
 
-                    newPoliticas = newPoliticas.splice(0, 30);
-                    setPoliticas(newPoliticas);
+            setTotal(result.data.total);
 
-                    setTotal(result.data.total);
-
-                    setLoading(false);
-
-                case 12:
-                case 'end':
-                    return context$2$0.stop();
-            }
-        }, null, _this);
+            setLoading(false);
+        });
     };
 
     var exportar = function exportar() {
-        var filtros, result, downloadLink, fileData, blobObject, url;
-        return regeneratorRuntime.async(function exportar$(context$2$0) {
+        setLoadingExportar(true);
+
+        var filtros = prepareFilters();
+
+        return axios.post('api/politica/exportarBuscaAvancada', filtros).then(function (result) {
             while (1) switch (context$2$0.prev = context$2$0.next) {
                 case 0:
                     setLoadingExportar(true);
@@ -613,3 +602,4 @@ var Consulta = function Consulta() {
 ReactDOM.render(React.createElement(Consulta, null), document.getElementById('consulta'));
 
 /* Make CSV downloadable */
+

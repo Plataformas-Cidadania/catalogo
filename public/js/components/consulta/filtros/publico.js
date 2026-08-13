@@ -24,32 +24,17 @@ var Publico = function Publico(props) {
     var setItems = _useState32[1];
 
     useEffect(function () {
-        listItems().then(function () {
-            console.log('ok');
-        });
+        listItems();
     }, []);
 
     var listItems = function listItems() {
-        var result, newItems;
-        return regeneratorRuntime.async(function listItems$(context$2$0) {
-            while (1) switch (context$2$0.prev = context$2$0.next) {
-                case 0:
-                    context$2$0.next = 2;
-                    return regeneratorRuntime.awrap(axios.get('api/publico_alvo/'));
+        return axios.get('api/publico_alvo/').then(function (result) {
+            var newItems = result.data.sort(function (a, b) {
+                return a.nome > b.nome ? 1 : -1;
+            });
 
-                case 2:
-                    result = context$2$0.sent;
-                    newItems = result.data.sort(function (a, b) {
-                        return a.nome > b.nome ? 1 : -1;
-                    });
-
-                    setItems(newItems);
-
-                case 5:
-                case 'end':
-                    return context$2$0.stop();
-            }
-        }, null, _this);
+            setItems(newItems);
+        });
     };
 
     useEffect(function () {

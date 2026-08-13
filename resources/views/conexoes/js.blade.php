@@ -270,8 +270,8 @@
     <link href="js/range/ion.rangeSlider.skinFlat.css" rel="stylesheet" />
     <link href="js/range/ion.rangeSlider.css" rel="stylesheet" />
     <script src="js/range/ion.rangeSlider.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/regenerator-runtime@0.14.1/runtime.min.js"></script>
     <script src="js/components/consulta/filtros/searchField.js"></script>
-    <script src="js/components/consulta/filtros/range.js"></script>
     <script src="js/components/consulta/filtros/ano.js"></script>
     <script src="js/components/consulta/filtros/area.js"></script>
     <script src="js/components/consulta/filtros/grandeArea.js"></script>

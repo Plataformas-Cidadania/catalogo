@@ -6,15 +6,14 @@ const Categoria = (props) => {
     const [items, setItems] = useState([]);
 
     useEffect(() => {
-        listItems().then(() => {
-            console.log('ok');
-        });
+        listItems();
     }, []);
 
-    const listItems = async () => {
-        const result = await axios.get('api/categoria/');
-        const newItems = result.data.sort((a, b) => (a.nome > b.nome) ? 1 : -1);
-        setItems(newItems);
+    const listItems = () => {
+        return axios.get('api/categoria/').then((result) => {
+            const newItems = result.data.sort((a, b) => (a.nome > b.nome) ? 1 : -1);
+            setItems(newItems);
+        });
     }
 
     useEffect(() => {

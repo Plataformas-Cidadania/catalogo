@@ -150,7 +150,7 @@ const Consulta = () => {
         }
     }
 
-    const list = async () => {
+    const list = () => {
         setLoading(true);
         setShowMessageFiltroPolitica(false);
         setDisabledAplicarFiltros(true);
@@ -159,66 +159,64 @@ const Consulta = () => {
 
         let filtros = prepareFilters();
 
-        const result = await axios.post('api/politica/buscaAvancada', filtros);
-
-        let newPoliticas = result.data.data
-        newPoliticas = newPoliticas.splice(0, 30);
-        setPoliticas(newPoliticas);
-
-        setTotal(result.data.total);
-
-        setLoading(false);
+        return axios.post('api/politica/buscaAvancada', filtros).then((result) => {
+            let newPoliticas = result.data.data
+            newPoliticas = newPoliticas.splice(0, 30);
+            setPoliticas(newPoliticas);
+            setTotal(result.data.total);
+            setLoading(false);
+        });
     }
 
-    const exportar = async () => {
+    const exportar = () => {
         setLoadingExportar(true);
 
         let filtros = prepareFilters();
 
-        const result = await axios.post('api/politica/exportarBuscaAvancada', filtros);
+        return axios.post('api/politica/exportarBuscaAvancada', filtros).then((result) => {
+            /* Make CSV downloadable */
+            let downloadLink = document.createElement("a");
+            let fileData = ['\ufeff'+result.data];
 
-        /* Make CSV downloadable */
-        let downloadLink = document.createElement("a");
-        let fileData = ['\ufeff'+result.data];
+            let blobObject = new Blob(fileData,{
+                type: "text/csv;charset=utf-8;"
+            });
 
-        let blobObject = new Blob(fileData,{
-            type: "text/csv;charset=utf-8;"
+            let url = URL.createObjectURL(blobObject);
+            downloadLink.href = url;
+            downloadLink.download = "politicas.csv";
+
+            /* Actually download CSV */
+            document.body.appendChild(downloadLink);
+            downloadLink.click();
+            document.body.removeChild(downloadLink);
+
+            setLoadingExportar(false);
         });
-
-        let url = URL.createObjectURL(blobObject);
-        downloadLink.href = url;
-        downloadLink.download = "politicas.csv";
-
-        /* Actually download CSV */
-        document.body.appendChild(downloadLink);
-        downloadLink.click();
-        document.body.removeChild(downloadLink);
-
-        setLoadingExportar(false);
     }
 
-    const exportarAll = async () => {
+    const exportarAll = () => {
         setLoadingExportar2(true);
 
-        const result = await axios.get('api/politica/export/all');
+        return axios.get('api/politica/export/all').then((result) => {
+            let downloadLink = document.createElement("a");
+            let fileData = ['\ufeff' + result.data];
 
-        let downloadLink = document.createElement("a");
-        let fileData = ['\ufeff' + result.data];
+            let blobObject = new Blob(fileData, {
+                type: "text/csv;charset=utf-8;"
+            });
 
-        let blobObject = new Blob(fileData, {
-            type: "text/csv;charset=utf-8;"
+            let url = URL.createObjectURL(blobObject);
+            downloadLink.href = url;
+            downloadLink.download = "politicas-base.csv";
+
+            /* Actually download CSV */
+            document.body.appendChild(downloadLink);
+            downloadLink.click();
+            document.body.removeChild(downloadLink);
+
+            setLoadingExportar2(false);
         });
-
-        let url = URL.createObjectURL(blobObject);
-        downloadLink.href = url;
-        downloadLink.download = "politicas-base.csv";
-
-        /* Actually download CSV */
-        document.body.appendChild(downloadLink);
-        downloadLink.click();
-        document.body.removeChild(downloadLink);
-
-        setLoadingExportar2(false);
     };
 
     return (
