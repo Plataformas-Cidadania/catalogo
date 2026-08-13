@@ -255,6 +255,7 @@
 @if($rota=="timeline")
     {{--<script src="js/card.js" defer>--}}
     <script src="js/timeline/js/timeline.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/regenerator-runtime@0.14.1/runtime.min.js"></script>
     {{--<script src="js/timeline/js/timeline.min.js"></script>--}}
     {{--<link href="js/timeline/css/timeline.min.css" rel="stylesheet" />--}}
     <link href="js/timeline/css/custom-timeline.css" rel="stylesheet" />
