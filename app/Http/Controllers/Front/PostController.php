@@ -21,8 +21,17 @@ class PostController extends Controller{
     public function details($id, $titulo = null){
         $detail = \App\Models\Post::find($id);
 
-        $lasts = \App\Models\Post::
-        where('id', '!=', $detail->id)
+        $midiaIds = DB::table('cms.categorias_posts')
+            ->join('cms.categorias', 'cms.categorias.id', '=', 'cms.categorias_posts.categoria_id')
+            ->where('cms.categorias_posts.post_id', $detail->id)
+            ->pluck('cms.categorias.midia_id');
+
+        $lasts = \App\Models\Post::select('cms.posts.*')
+            ->join('cms.categorias_posts', 'cms.categorias_posts.post_id', '=', 'cms.posts.id')
+            ->join('cms.categorias', 'cms.categorias.id', '=', 'cms.categorias_posts.categoria_id')
+            ->whereIn('cms.categorias.midia_id', $midiaIds)
+            ->where('cms.posts.id', '!=', $detail->id)
+            ->distinct()
             ->orderBy('id', 'desc')
             ->take(4)
             ->get();

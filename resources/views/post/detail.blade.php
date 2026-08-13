@@ -90,23 +90,25 @@
 
             </div>
             <div class="col-md-4">
-                <div>
-                    <br>
-                    <div class="line-color"></div>
-                    <h2><i class="far fa-clock"></i> Recentes</h2>
+                @if(count($lasts) > 0)
+                    <div>
+                        <br>
+                        <div class="line-color"></div>
+                        <h2><i class="far fa-clock"></i> Recentes</h2>
 
-                    @foreach($lasts as $last)
-                        <a href="post/{{$last->id}}/{{clean($last->titulo)}}">
-                            <div>
-                                <h4><strong>{{$last->titulo}}</strong></h4>
-                                <p>{{$last->resumida}}</p>
-                                <h4 class="btn-plus">Continue lendo</h4>
-                                <hr>
-                            </div>
-                        </a>
-                    @endforeach
+                        @foreach($lasts as $last)
+                            <a href="post/{{$last->id}}/{{clean($last->titulo)}}">
+                                <div>
+                                    <h4><strong>{{$last->titulo}}</strong></h4>
+                                    <p>{{$last->resumida}}</p>
+                                    <h4 class="btn-plus">Continue lendo</h4>
+                                    <hr>
+                                </div>
+                            </a>
+                        @endforeach
 
-                </div>
+                    </div>
+                @endif
 
                 @if(count($members)>0)
                     <div class="float-none">

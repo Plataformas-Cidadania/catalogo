@@ -20,7 +20,8 @@ var Filters = (function (_React$Component) {
             members: [],
             archives: [],
             qtdCat: 0,
-            qtdMen: 0
+            qtdMen: 0,
+            qtdArc: 0
         };
 
         this.load = this.load.bind(this);
@@ -30,6 +31,8 @@ var Filters = (function (_React$Component) {
 
         this.qtdCat = this.qtdCat.bind(this);
         this.qtdMen = this.qtdMen.bind(this);
+        this.qtdArc = this.qtdArc.bind(this);
+        this.notifyLayout = this.notifyLayout.bind(this);
     }
 
     _createClass(Filters, [{
@@ -79,14 +82,35 @@ var Filters = (function (_React$Component) {
             });
         }
     }, {
+        key: 'notifyLayout',
+        value: function notifyLayout(nextState) {
+            if (this.props.onLayoutChange) {
+                var hasCategories = parseInt(nextState.qtdCat) >= 2;
+                var hasMembers = parseInt(nextState.qtdMen) > 0;
+                var hasArchives = parseInt(nextState.qtdArc) > 0;
+                this.props.onLayoutChange(hasCategories || hasMembers || hasArchives);
+            }
+        }
+    }, {
         key: 'qtdCat',
         value: function qtdCat(qtd) {
-            this.setState({ qtdCat: qtd });
+            this.setState({ qtdCat: qtd }, function () {
+                this.notifyLayout(this.state);
+            });
         }
     }, {
         key: 'qtdMen',
         value: function qtdMen(qtd) {
-            this.setState({ qtdMen: qtd });
+            this.setState({ qtdMen: qtd }, function () {
+                this.notifyLayout(this.state);
+            });
+        }
+    }, {
+        key: 'qtdArc',
+        value: function qtdArc(qtd) {
+            this.setState({ qtdArc: qtd }, function () {
+                this.notifyLayout(this.state);
+            });
         }
     }, {
         key: 'render',
@@ -95,9 +119,6 @@ var Filters = (function (_React$Component) {
             return React.createElement(
                 'div',
                 null,
-                React.createElement('br', null),
-                React.createElement('br', null),
-                React.createElement(Search, { setSearch: this.props.setSearch }),
                 React.createElement(
                     'div',
                     { style: { display: 'none' } },
@@ -108,7 +129,7 @@ var Filters = (function (_React$Component) {
                         React.createElement('i', { className: 'far fa-calendar' }),
                         ' Arquivo'
                     ),
-                    React.createElement(ArchivesFilter, { filterArchives: this.filterArchives, archivesUrl: this.props.archivesUrl })
+                    React.createElement(ArchivesFilter, { filterArchives: this.filterArchives, archivesUrl: this.props.archivesUrl, qtdArc: this.qtdArc })
                 ),
                 React.createElement(
                     'div',
