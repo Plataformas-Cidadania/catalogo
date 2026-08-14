@@ -65,7 +65,7 @@ stages:
 build:
   stage: build
   tags:
-    - catalogo-desenv
+    - catalogo-prod
   image:
     name: gcr.io/kaniko-project/executor:debug
     entrypoint: [""]
