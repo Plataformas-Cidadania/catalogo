@@ -76,10 +76,6 @@ var ArchivesFilter = (function (_React$Component) {
                     //console.log('archivesUrl', this.props.archivesUrl);
                     ////////////////////////////////////////////////////
 
-                    if (this.props.qtdArc) {
-                        this.props.qtdArc(data.length);
-                    }
-
                     this.setState({ archives: data, archivesSelected: archivesSelected, loading: false });
                     //this.setState({loading: false, ads:data})
                 }).bind(this),

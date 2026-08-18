@@ -1,7 +1,5 @@
 'use strict';
 
-var _this = this;
-
 var _slicedToArray = (function () { function sliceIterator(arr, i) { var _arr = []; var _n = true; var _d = false; var _e = undefined; try { for (var _i = arr[Symbol.iterator](), _s; !(_n = (_s = _i.next()).done); _n = true) { _arr.push(_s.value); if (i && _arr.length === i) break; } } catch (err) { _d = true; _e = err; } finally { try { if (!_n && _i['return']) _i['return'](); } finally { if (_d) throw _e; } } return _arr; } return function (arr, i) { if (Array.isArray(arr)) { return arr; } else if (Symbol.iterator in Object(arr)) { return sliceIterator(arr, i); } else { throw new TypeError('Invalid attempt to destructure non-iterable instance'); } }; })();
 
 var _extends = Object.assign || function (target) { for (var i = 1; i < arguments.length; i++) { var source = arguments[i]; for (var key in source) { if (Object.prototype.hasOwnProperty.call(source, key)) { target[key] = source[key]; } } } return target; };
@@ -267,16 +265,15 @@ var Consulta = function Consulta() {
         setShowMessageFiltroPolitica(false);
         setDisabledAplicarFiltros(true);
 
+        //console.log(appliedFilters);
+
         var filtros = prepareFilters();
 
         return axios.post('api/politica/buscaAvancada', filtros).then(function (result) {
             var newPoliticas = result.data.data;
-
             newPoliticas = newPoliticas.splice(0, 30);
             setPoliticas(newPoliticas);
-
             setTotal(result.data.total);
-
             setLoading(false);
         });
     };
@@ -287,74 +284,49 @@ var Consulta = function Consulta() {
         var filtros = prepareFilters();
 
         return axios.post('api/politica/exportarBuscaAvancada', filtros).then(function (result) {
-            while (1) switch (context$2$0.prev = context$2$0.next) {
-                case 0:
-                    setLoadingExportar(true);
+            /* Make CSV downloadable */
+            var downloadLink = document.createElement("a");
+            var fileData = ['﻿' + result.data];
 
-                    filtros = prepareFilters();
-                    context$2$0.next = 4;
-                    return regeneratorRuntime.awrap(axios.post('api/politica/exportarBuscaAvancada', filtros));
+            var blobObject = new Blob(fileData, {
+                type: "text/csv;charset=utf-8;"
+            });
 
-                case 4:
-                    result = context$2$0.sent;
-                    downloadLink = document.createElement("a");
-                    fileData = ['﻿' + result.data];
-                    blobObject = new Blob(fileData, {
-                        type: "text/csv;charset=utf-8;"
-                    });
-                    url = URL.createObjectURL(blobObject);
+            var url = URL.createObjectURL(blobObject);
+            downloadLink.href = url;
+            downloadLink.download = "politicas.csv";
 
-                    downloadLink.href = url;
-                    downloadLink.download = "politicas.csv";
+            /* Actually download CSV */
+            document.body.appendChild(downloadLink);
+            downloadLink.click();
+            document.body.removeChild(downloadLink);
 
-                    /* Actually download CSV */
-                    document.body.appendChild(downloadLink);
-                    downloadLink.click();
-                    document.body.removeChild(downloadLink);
-
-                    setLoadingExportar(false);
-
-                case 15:
-                case 'end':
-                    return context$2$0.stop();
-            }
-        }, null, _this);
+            setLoadingExportar(false);
+        });
     };
 
     var exportarAll = function exportarAll() {
-        var result, downloadLink, fileData, blobObject, url;
-        return regeneratorRuntime.async(function exportarAll$(context$2$0) {
-            while (1) switch (context$2$0.prev = context$2$0.next) {
-                case 0:
-                    setLoadingExportar2(true);
+        setLoadingExportar2(true);
 
-                    context$2$0.next = 3;
-                    return regeneratorRuntime.awrap(axios.get('api/politica/export/all'));
+        return axios.get('api/politica/export/all').then(function (result) {
+            var downloadLink = document.createElement("a");
+            var fileData = ['﻿' + result.data];
 
-                case 3:
-                    result = context$2$0.sent;
-                    downloadLink = document.createElement("a");
-                    fileData = ['﻿' + result.data];
-                    blobObject = new Blob(fileData, {
-                        type: "text/csv;charset=utf-8;"
-                    });
-                    url = URL.createObjectURL(blobObject);
+            var blobObject = new Blob(fileData, {
+                type: "text/csv;charset=utf-8;"
+            });
 
-                    downloadLink.href = url;
-                    downloadLink.download = "politicas-base.csv";
+            var url = URL.createObjectURL(blobObject);
+            downloadLink.href = url;
+            downloadLink.download = "politicas-base.csv";
 
-                    /* Actually download CSV */
-                    document.body.appendChild(downloadLink);
-                    downloadLink.click();
-                    document.body.removeChild(downloadLink);
+            /* Actually download CSV */
+            document.body.appendChild(downloadLink);
+            downloadLink.click();
+            document.body.removeChild(downloadLink);
 
-                    setLoadingExportar2(false);
-
-                case 14:
-                case 'end':
-                    return context$2$0.stop();
-            }
-        }, null, _this);
+            setLoadingExportar2(false);
+        });
     };
 
     return React.createElement(
@@ -600,6 +572,3 @@ var Consulta = function Consulta() {
 };
 
 ReactDOM.render(React.createElement(Consulta, null), document.getElementById('consulta'));
-
-/* Make CSV downloadable */
-

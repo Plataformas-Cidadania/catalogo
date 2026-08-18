@@ -34,8 +34,7 @@ var List = (function (_React$Component) {
                 members: 'membersSelected',
                 archives: 'archivesSelected'
             },
-            search: '',
-            hasSidebarFilters: false
+            search: ''
 
         };
 
@@ -46,7 +45,6 @@ var List = (function (_React$Component) {
         this.filterMembers = this.filterMembers.bind(this);
         this.filterArchives = this.filterArchives.bind(this);
         this.setSearch = this.setSearch.bind(this);
-        this.setHasSidebarFilters = this.setHasSidebarFilters.bind(this);
     }
 
     _createClass(List, [{
@@ -158,13 +156,6 @@ var List = (function (_React$Component) {
             });
         }
     }, {
-        key: 'setHasSidebarFilters',
-        value: function setHasSidebarFilters(hasSidebarFilters) {
-            if (this.state.hasSidebarFilters !== hasSidebarFilters) {
-                this.setState({ hasSidebarFilters: hasSidebarFilters });
-            }
-        }
-    }, {
         key: 'changeOrder',
         value: function changeOrder(e) {
             //console.log(e.target.value);
@@ -180,8 +171,6 @@ var List = (function (_React$Component) {
         value: function render() {
 
             var totalAds = this.state.ads.total;
-            var contentColumnClass = this.state.hasSidebarFilters ? 'col-md-8' : 'col-md-10 offset-md-1';
-            var sidebarStyle = { display: this.state.hasSidebarFilters ? '' : 'none' };
 
             var ads = null;
 
@@ -301,18 +290,13 @@ var List = (function (_React$Component) {
                         { className: 'row' },
                         React.createElement(
                             'div',
-                            { className: contentColumnClass },
+                            { className: 'col-md-8' },
                             React.createElement(
                                 'div',
                                 { className: 'row' },
                                 React.createElement(
                                     'div',
-                                    { className: 'col-md-7' },
-                                    React.createElement(Search, { setSearch: this.setSearch })
-                                ),
-                                React.createElement(
-                                    'div',
-                                    { className: 'col-md-5' },
+                                    { className: 'col-md-12' },
                                     React.createElement(
                                         'select',
                                         { className: 'form-select-mais float-right', onChange: this.changeOrder, value: this.state.order + '-' + this.state.directionOrder },
@@ -344,7 +328,7 @@ var List = (function (_React$Component) {
                         ),
                         React.createElement(
                             'div',
-                            { className: 'col-md-4', style: sidebarStyle },
+                            { className: 'col-md-4' },
                             React.createElement(Filters, {
                                 filterCategories: this.filterCategories,
                                 filterMembers: this.filterMembers,
@@ -352,7 +336,7 @@ var List = (function (_React$Component) {
                                 categoriesUrl: this.state.categoriesSelected,
                                 membersUrl: this.state.membersSelected,
                                 archivesUrl: this.state.archivesSelected,
-                                onLayoutChange: this.setHasSidebarFilters
+                                setSearch: this.setSearch
 
                             })
                         )

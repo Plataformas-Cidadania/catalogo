@@ -224,6 +224,7 @@
 
     <script src="js/home.js" ></script>
     <script src="js/conf-owl-carousel.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/regenerator-runtime@0.14.1/runtime.min.js"></script>
 
 
     <script src="js/apexcharts/prop-types.min.js"></script>

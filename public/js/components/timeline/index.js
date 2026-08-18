@@ -1,48 +1,8 @@
 'use strict';
 
-var _slicedToArray = function () {
-    function sliceIterator(arr, i) {
-        var _arr = [];
-        var _n = true;
-        var _d = false;
-        var _e = undefined;
-        try {
-            for (var _i = arr[Symbol.iterator](), _s; !(_n = (_s = _i.next()).done); _n = true) {
-                _arr.push(_s.value);
-                if (i && _arr.length === i) break;
-            }
-        } catch (err) {
-            _d = true;
-            _e = err;
-        } finally {
-            try {
-                if (!_n && _i['return']) _i['return']();
-            } finally {
-                if (_d) throw _e;
-            }
-        }
-        return _arr;
-    }
+var _slicedToArray = (function () { function sliceIterator(arr, i) { var _arr = []; var _n = true; var _d = false; var _e = undefined; try { for (var _i = arr[Symbol.iterator](), _s; !(_n = (_s = _i.next()).done); _n = true) { _arr.push(_s.value); if (i && _arr.length === i) break; } } catch (err) { _d = true; _e = err; } finally { try { if (!_n && _i['return']) _i['return'](); } finally { if (_d) throw _e; } } return _arr; } return function (arr, i) { if (Array.isArray(arr)) { return arr; } else if (Symbol.iterator in Object(arr)) { return sliceIterator(arr, i); } else { throw new TypeError('Invalid attempt to destructure non-iterable instance'); } }; })();
 
-    return function (arr, i) {
-        if (Array.isArray(arr)) {
-            return arr;
-        } else if (Symbol.iterator in Object(arr)) {
-            return sliceIterator(arr, i);
-        } else {
-            throw new TypeError('Invalid attempt to destructure non-iterable instance');
-        }
-    };
-}();
-
-function _toConsumableArray(arr) {
-    if (Array.isArray(arr)) {
-        for (var i = 0, arr2 = Array(arr.length); i < arr.length; i++) arr2[i] = arr[i];
-        return arr2;
-    } else {
-        return Array.from(arr);
-    }
-}
+function _toConsumableArray(arr) { if (Array.isArray(arr)) { for (var i = 0, arr2 = Array(arr.length); i < arr.length; i++) arr2[i] = arr[i]; return arr2; } else { return Array.from(arr); } }
 
 var TimelineIndex = function TimelineIndex() {
     var _React = React;
@@ -50,12 +10,16 @@ var TimelineIndex = function TimelineIndex() {
     var useState = _React.useState;
 
     var _useState = useState({});
+
     var _useState2 = _slicedToArray(_useState, 2);
+
     var areas = _useState2[0];
     var setAreas = _useState2[1];
 
     var _useState3 = useState([]);
+
     var _useState32 = _slicedToArray(_useState3, 2);
+
     var timelines = _useState32[0];
     var setTimelines = _useState32[1];
 
@@ -157,18 +121,17 @@ var TimelineIndex = function TimelineIndex() {
                         return React.createElement(
                             'li',
                             {
-                                key: 'area_' + key,
-                                onClick: function onClick() {
+                                key: "area_" + key,
+                                onClick: function () {
                                     return addRemoveTimeline(area[0], area_id);
                                 },
                                 style: {
                                     cursor: 'pointer',
                                     backgroundColor: timelines.find(function (item) {
                                         return item.area === area[0];
-                                    }) ? '#f6f6f6' : '#fff'
+                                    }) ? "#f6f6f6" : "#fff"
                                 },
-                                className: 'list-group-item-theme'
-                            },
+                                className: 'list-group-item-theme' },
                             React.createElement(
                                 'a',
                                 null,
@@ -209,15 +172,15 @@ var TimelineIndex = function TimelineIndex() {
                                 return React.createElement(
                                     'button',
                                     {
-                                        key: 'filtro' + key,
+                                        key: "filtro" + key,
                                         className: 'btn btn-sm btn-default',
-                                        style: { color: '#575757', border: 'solid 1px #ccc', margin: '3px' },
-                                        onClick: function onClick() {
+                                        style: { color: "#575757", border: "solid 1px #ccc", margin: "3px" },
+                                        onClick: function () {
                                             return removeTimeLine(item.area);
                                         }
                                     },
                                     React.createElement('i', { className: 'fa fa-times' }),
-                                    '\xA0',
+                                    ' ',
                                     item.area
                                 );
                             })
@@ -230,7 +193,7 @@ var TimelineIndex = function TimelineIndex() {
                         timelines.map(function (item, key) {
                             return React.createElement(
                                 'div',
-                                { key: item.area + '_timeline_' + key },
+                                { key: item.area + "_timeline_" + key },
                                 React.createElement(
                                     'h3',
                                     null,
@@ -246,10 +209,10 @@ var TimelineIndex = function TimelineIndex() {
                                             'div',
                                             {
                                                 className: 'col-md-1',
-                                                onClick: function onClick() {
+                                                onClick: function () {
                                                     return removeTimeLine(item.area);
                                                 },
-                                                style: { cursor: 'pointer', textAlign: 'right' }
+                                                style: { cursor: "pointer", textAlign: "right" }
                                             },
                                             React.createElement('i', { className: 'fa fa-times' })
                                         ),
@@ -258,7 +221,7 @@ var TimelineIndex = function TimelineIndex() {
                                             { className: 'col-md-1' },
                                             React.createElement(
                                                 'a',
-                                                { href: '/imprimir-timeline/' + item.area_id, target: '_blank' },
+                                                { href: "/imprimir-timeline/" + item.area_id, target: '_blank' },
                                                 React.createElement('i', { className: 'fas fa-print cursor' })
                                             )
                                         )
