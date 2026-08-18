@@ -133,11 +133,6 @@
                     </a>
                 @endforeach
             </div>
-
-
-
-
-
         </div>
     </div>
     <br><br>
