@@ -224,7 +224,7 @@
 
     <script src="js/home.js" ></script>
     <script src="js/conf-owl-carousel.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/regenerator-runtime@0.14.1/runtime.min.js"></script>
+    <script src="js/runtime.min.js"></script>
 
 
     <script src="js/apexcharts/prop-types.min.js"></script>
@@ -256,7 +256,7 @@
 @if($rota=="timeline")
     {{--<script src="js/card.js" defer>--}}
     <script src="js/timeline/js/timeline.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/regenerator-runtime@0.14.1/runtime.min.js"></script>
+    <script src="js/runtime.min.js"></script>
     {{--<script src="js/timeline/js/timeline.min.js"></script>--}}
     {{--<link href="js/timeline/css/timeline.min.css" rel="stylesheet" />--}}
     <link href="js/timeline/css/custom-timeline.css" rel="stylesheet" />
@@ -272,7 +272,7 @@
     <link href="js/range/ion.rangeSlider.skinFlat.css" rel="stylesheet" />
     <link href="js/range/ion.rangeSlider.css" rel="stylesheet" />
     <script src="js/range/ion.rangeSlider.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/regenerator-runtime@0.14.1/runtime.min.js"></script>
+    <script src="js/runtime.min.js"></script>
     <script src="js/components/consulta/filtros/searchField.js"></script>
     <script src="js/components/consulta/filtros/ano.js"></script>
     <script src="js/components/consulta/filtros/area.js"></script>
