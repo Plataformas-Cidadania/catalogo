@@ -187,13 +187,24 @@ class PostController extends Controller{
             $archives = $request->filters['archives'];
         }
 
-        $total = \App\Models\Post::select('*')
+        $total = \App\Models\Post::select('cms.posts.id')
+            ->join('cms.categorias_posts', 'cms.categorias_posts.post_id', '=', 'cms.posts.id')
+            ->join('cms.categorias', 'cms.categorias.id', '=', 'cms.categorias_posts.categoria_id')
+            ->join('cms.midias', 'cms.midias.id', '=', 'cms.categorias.midia_id')
             ->when(count($categories) > 0, function($query) use ($categories){
-                return $query->whereIn('categoria_id', $categories);
+                return $query->whereIn('cms.categorias_posts.categoria_id', $categories);
             })
-            ->get();
-
-        $total = count($total);
+            ->when(count($members) > 0, function($query) use ($members){
+                return $query->whereIn('cms.posts.member_id', $members);
+            })
+            ->when(count($archives) > 0, function($query) use ($archives){
+                return $query->whereIn(DB::Raw("to_char(cms.posts.data, 'YYYY-MM')"), $archives);
+            })
+            ->where('cms.posts.titulo', 'ilike', '%'.$search.'%')
+            ->where('cms.midias.id', $request->midia_id)
+            ->distinct()
+            ->get()
+            ->count();
 
         $result = \App\Models\Post::select(
             DB::Raw("
