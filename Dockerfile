@@ -1,8 +1,17 @@
 FROM node:12.18-buster AS assets
 
+ARG HTTP_PROXY
+ARG HTTPS_PROXY
+ARG NO_PROXY
+
+ENV HTTP_PROXY=${HTTP_PROXY}
+ENV HTTPS_PROXY=${HTTPS_PROXY}
+ENV NO_PROXY=${NO_PROXY}
+
 WORKDIR /app
 
 COPY package*.json ./
+
 
 RUN npm install --legacy-peer-deps
 
@@ -14,7 +23,21 @@ RUN npm run production
 
 FROM php:8.1-apache
 
-RUN apt-get update && apt-get install -y \
+ARG HTTP_PROXY
+ARG HTTPS_PROXY
+ARG NO_PROXY
+
+ENV HTTP_PROXY=${HTTP_PROXY}
+ENV HTTPS_PROXY=${HTTPS_PROXY}
+ENV NO_PROXY=${NO_PROXY}
+
+RUN echo 'Acquire::http::Proxy "http://cache.ipea.gov.br:3128";' > /etc/apt/apt.conf.d/01proxy \
+    && echo 'Acquire::https::Proxy "http://cache.ipea.gov.br:3128";' >> /etc/apt/apt.conf.d/01proxy \
+    && echo 'Acquire::http::No-Cache "true";' >> /etc/apt/apt.conf.d/01proxy \
+    && echo 'Acquire::http::Max-Age "0";' >> /etc/apt/apt.conf.d/01proxy \
+    && echo 'Acquire::Check-Valid-Until "false";' >> /etc/apt/apt.conf.d/01proxy \
+    && apt-get update \
+    && apt-get install -y \
         git \
         unzip \
         zip \
@@ -38,7 +61,9 @@ RUN apt-get update && apt-get install -y \
         intl \
         zip \
     && a2enmod rewrite \
-    && rm -rf /var/lib/apt/lists/*
+    && rm -rf /var/lib/apt/lists/* \
+    && rm -f /etc/apt/apt.conf.d/01proxy
+
 
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 
